@@ -1,0 +1,72 @@
+name: Applications FISARMEMENT
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bureau:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install --no-audit --no-fund
+      - run: npx electron-builder --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bureau-${{ matrix.os }}
+          path: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: error
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - run: npm install --no-save --no-audit --no-fund @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets@3
+      - run: npx cap add android
+      - name: Icônes
+        continue-on-error: true
+        run: |
+          mkdir -p assets && cp build/icon.png assets/icon.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#141d2b' --splashBackgroundColor '#141d2b'
+      - run: npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk FISARMEMENT-Android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: FISARMEMENT-Android.apk }
+  publier:
+    needs: [bureau, android]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: paquets, merge-multiple: true }
+      - run: ls -la paquets
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+          name: FISARMEMENT ${{ github.ref_type == 'tag' && github.ref_name || 'v1.0.0' }}
+          make_latest: true
+          files: paquets/*
+          body: |
+            Applications FISARMEMENT (portail de révision FISA Agro & Alim — UniLaSalle Beauvais).
+            - Windows : FISARMEMENT-Windows-installation.exe (ou version portable, sans installation)
+            - macOS : FISARMEMENT-macOS.dmg (Intel et Apple Silicon) — première ouverture : clic droit → Ouvrir
+            - Linux : FISARMEMENT-Linux.AppImage ou .deb
+            - Android : FISARMEMENT-Android.apk (autoriser l'installation depuis cette source)
+            iPhone / iPad : ouvrir le site dans Safari → Partager → « Sur l'écran d'accueil ».

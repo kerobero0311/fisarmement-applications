@@ -1,0 +1,10 @@
+{
+  "appId": "app.netlify.fisarmement",
+  "appName": "FISARMEMENT",
+  "webDir": "android-web",
+  "server": {
+    "url": "https://fisarmement-unilasalle.netlify.app/index.html?source=android",
+    "allowNavigation": ["fisarmement-unilasalle.netlify.app"]
+  },
+  "android": { "backgroundColor": "#141d2b" }
+}
