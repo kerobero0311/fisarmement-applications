@@ -5,7 +5,8 @@ rem et les met en téléchargement dans les « Releases ». Relançable sans ris
 setlocal EnableExtensions
 chcp 65001 >nul
 title FISARMEMENT - publication des applications
-if exist "%~dp0..\_commun\lib\chemins.bat" call "%~dp0..\_commun\lib\chemins.bat"
+rem Rangé dans Projects\FISARMEMENT\applications depuis le 04/12/2026 : _commun est deux niveaux au-dessus.
+if exist "%~dp0..\..\_commun\lib\chemins.bat" (call "%~dp0..\..\_commun\lib\chemins.bat") else if exist "%~dp0..\_commun\lib\chemins.bat" call "%~dp0..\_commun\lib\chemins.bat"
 cd /d "%~dp0" || (echo Dossier introuvable & pause & exit /b 1)
 for %%c in (git gh) do where %%c >nul 2>&1 || (echo  [ERREUR] %%c absent : GESTION_PROJETS.bat puis O. & pause & exit /b 1)
 if not exist ".github\workflows" mkdir ".github\workflows"
