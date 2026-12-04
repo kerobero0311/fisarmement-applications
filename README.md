@@ -12,3 +12,9 @@ Liens stables : `https://github.com/kerobero0311/fisarmement-app/releases/latest
 - iPhone / iPad : application web installable (Safari → Partager → Sur l'écran d'accueil).
 
 Nouvelle version : modifier `version` dans `package.json`, puis `git tag v1.0.1 && git push --tags`.
+
+## État au 04/12/2026
+
+- Dépôt public : https://github.com/kerobero0311/fisarmement-app (branche `main`).
+- Publication : `Claude\Lanceurs\FISARMEMENT_TOUT_PUBLIER.bat` (portail Netlify, puis `PUBLIER_APPLICATIONS.bat`).
+- Portail : dossier voisin `Projects\FISARMEMENT` (Netlify, compte du projet dans `deploiement\projet.bat`).
