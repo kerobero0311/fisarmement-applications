@@ -16,5 +16,5 @@ Nouvelle version : modifier `version` dans `package.json`, puis `git tag v1.0.1 
 ## État au 04/12/2026
 
 - Dépôt public : https://github.com/kerobero0311/fisarmement-applications (branche `main`).
-- Publication : `Claude\Lanceurs\FISARMEMENT_TOUT_PUBLIER.bat` (portail Netlify, puis `PUBLIER_APPLICATIONS.bat`).
+- Publication : `FISARMEMENT_TOUT_PUBLIER.bat` (portail Netlify, puis `PUBLIER_APPLICATIONS.bat`).
 - Portail : dossier voisin `Projects\FISARMEMENT` (Netlify, compte du projet dans `deploiement\projet.bat`).
